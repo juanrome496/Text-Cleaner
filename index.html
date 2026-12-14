@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none';"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Text-Cleaner — Limpiador de texto plano</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#1d4ed8" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Text-Cleaner</h1>
+        <p class="privacy-badge">
+          Procesamiento 100 % local en tu navegador. Ningún texto se envía ni se guarda en servidores.
+        </p>
+      </header>
+
+      <section class="panel" aria-label="Entrada de texto">
+        <div class="panel-header">
+          <label for="raw-input">Texto original (sin formato al pegar)</label>
+          <button type="button" id="clear-btn" class="btn btn-secondary">Limpiar campos</button>
+        </div>
+        <textarea
+          id="raw-input"
+          rows="8"
+          placeholder="Pega aquí texto desde Word, Google Docs, webs o correos..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        ></textarea>
+      </section>
+
+      <section class="options" aria-label="Opciones de limpieza">
+        <label class="option-item">
+          <input type="checkbox" id="opt-invisible" checked />
+          <span>Eliminar caracteres invisibles y de control (BiDi, zero-width, BOM)</span>
+        </label>
+        <label class="option-item">
+          <input type="checkbox" id="opt-nbsp" checked />
+          <span>Convertir espacios de no separación en espacios normales</span>
+        </label>
+        <label class="option-item">
+          <input type="checkbox" id="opt-collapse-spaces" />
+          <span>Colapsar espacios/tabulaciones repetidos en cada línea</span>
+        </label>
+        <label class="option-item">
+          <input type="checkbox" id="opt-collapse-lines" />
+          <span>Reducir líneas vacías consecutivas a una sola</span>
+        </label>
+      </section>
+
+      <section class="panel" aria-label="Resultado limpio">
+        <div class="panel-header">
+          <label for="clean-output">Texto limpio (solo texto plano)</label>
+          <button type="button" id="copy-btn" class="btn btn-primary">Copiar resultado</button>
+        </div>
+        <textarea id="clean-output" rows="8" readonly></textarea>
+        <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./app.js"></script>
+    <script src="./register-sw.js"></script>
+  </body>
+</html>
